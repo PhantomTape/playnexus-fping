@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  cursor: none;
+}
+
+body {
+  background-color: #020617;
+}
+
+.pulse-cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  mix-blend-mode: screen;
+}
+
+.pulse-cursor-core {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.95), transparent 65%);
+  filter: blur(8px);
+}
+
+.pulse-cursor-trail {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.3),
+    rgba(236, 72, 153, 0.35),
+    rgba(163, 230, 53, 0.32),
+    rgba(56, 189, 248, 0.35)
+  );
+  opacity: 0.26;
+  filter: blur(24px);
+}
+
+.pulse-glass {
+  @apply bg-slate-900/55 border border-cyan-200/30 shadow-pulse-soft backdrop-blur-3xl;
+}
+
+.pulse-grid {
+  position: absolute;
+  inset: -1px;
+  background-image: linear-gradient(
+      rgba(148, 163, 184, 0.2) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.2) 1px,
+      transparent 1px
+    );
+  background-size: 30px 30px;
+  mask-image: radial-gradient(circle at center, black, transparent 70%);
+  opacity: 0.78;
+}
+
+.pulse-waveband {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.18) 40%,
+    rgba(236, 72, 153, 0.25) 60%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.pulse-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='4' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+.pulse-holo-text {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    120deg,
+    #e5e7eb,
+    #7dd3fc,
+    #a5b4fc,
+    #fbbf24,
+    #e5e7eb
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: pulseHolo 18s ease-in-out infinite;
+}
+
+@keyframes pulseHolo {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.pulse-orbit {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.7), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.6), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(163, 230, 53, 0.5), transparent 60%);
+  filter: blur(38px);
+}
+
+.pulse-orbit-inner {
+  background:
+    conic-gradient(
+      from 200deg,
+      rgba(15, 23, 42, 0.55),
+      rgba(56, 189, 248, 0.85),
+      rgba(236, 72, 153, 0.85),
+      rgba(163, 230, 53, 0.9),
+      rgba(15, 23, 42, 0.55)
+    );
+  border-radius: 9999px;
+  opacity: 0.9;
+  box-shadow: 0 0 50px rgba(56, 189, 248, 0.75);
+}
+
+.pulse-glare {
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    circle at 14% 0%,
+    rgba(244, 244, 245, 0.18),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.pulse-badge {
+  @apply inline-flex items-center gap-2 rounded-full border border-cyan-200/50 bg-slate-900/60 px-4 py-1 text-[0.65rem] font-medium uppercase tracking-[0.34em] text-cyan-100/90 shadow-pulse-soft backdrop-blur-xl;
+}
+
+.pulse-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #22d3ee, transparent 70%);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+}
+
+
